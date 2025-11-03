@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nigeria's ICZM & MSP Landscape</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        @supports (font-variation-settings: normal) {
+            body {
+                font-family: 'Inter var', sans-serif;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <header class="bg-white shadow-md">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold" style="color: #003F5C;">Nigeria's Path to Integrated Marine Management</h1>
+            <ul class="flex space-x-4">
+                <li><a href="#landscape" class="text-gray-600 hover:text-blue-900">Landscape</a></li>
+                <li><a href="#barriers" class="text-gray-600 hover:text-blue-900">Barriers</a></li>
+                <li><a href="#catalyst" class="text-gray-600 hover:text-blue-900">Catalyst</a></li>
+                <li><a href="#path" class="text-gray-600 hover:text-blue-900">Roadmap</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+
+        <section id="intro" class="text-center mb-16">
+            <h2 class="text-4xl font-bold mb-4" style="color: #003F5C;">Understanding the Starting Point</h2>
+            <p class="text-xl max-w-3xl mx-auto text-gray-600">
+                Nigeria's extensive marine and coastal areas are vital, but their management is fragmented. To achieve sustainable development, we must move toward two key frameworks: **Integrated Coastal Zone Management (ICZM)** and **Marine Spatial Planning (MSP)**.
+            </p>
+        </section>
+
+        <section id="landscape" class="mb-16">
+            <h3 class="text-3xl font-bold text-center mb-10" style="color: #003F5C;">The Current Landscape: A Fragmented Reality</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h4 class="text-xl font-bold mb-4" style="color: #58508D;">Competing Coastal Sectors</h4>
+                    <p class="text-gray-600 mb-4">
+                        A diverse range of sectors operates in the coastal zone, often with overlapping interests and minimal coordination. This chart illustrates a conceptual breakdown of sectoral influence.
+                    </p>
+                    <div class="w-full max-w-lg mx-auto h-80 md:h-96 relative">
+                        <canvas id="sectorsChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h4 class="text-xl font-bold mb-4" style="color: #58508D;">Fragmented Institutional Mandates</h4>
+                    <p class="text-gray-600 mb-6">
+                        Governance is spread across numerous agencies, leading to policy gaps and conflicting directives. A clear, unified structure is lacking.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="p-4 rounded-lg" style="background-color: #f0f2f5;">
+                            <h5 class="font-bold">Federal Ministry of Environment</h5>
+                            <p class="text-sm text-gray-600">Focus: Coastal erosion, environmental impact.</p>
+                        </div>
+                        <div class="p-4 rounded-lg" style="background-color: #f0f2f5;">
+                            <h5 class="font-bold">Nigerian Maritime Admin. (NIMASA)</h5>
+                            <p class="text-sm text-gray-600">Focus: Safety, security, marine pollution.</p>
+                        </div>
+                        <div class="p-4 rounded-lg" style="background-color: #f0f2f5;">
+                            <h5 class="font-bold">Nigerian Navy</h5>
+                            <p class="text-sm text-gray-600">Focus: Maritime security and enforcement.</p>
+                        </div>
+                        <div class="p-4 rounded-lg" style="background-color: #f0f2f5;">
+                            <h5 class="font-bold">State Coastal Agencies</h5>
+                            <p class="text-sm text-gray-600">Focus: Local land use and urban planning.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="barriers" class="mb-16">
+            <h3 class="text-3xl font-bold text-center mb-10" style="color: #003F5C;">Core Barriers to Viability</h3>
+            <p class="text-xl max-w-3xl mx-auto text-gray-600 text-center mb-8">
+                The success of ICZM and MSP hinges on overcoming three fundamental determinants. Currently, all three represent significant barriers, undermining the implementation of integrated management tools.
+            </p>
+
+            <div class="bg-white rounded-lg shadow-md p-6 w-full max-w-3xl mx-auto">
+                <h4 class="text-xl font-bold text-center mb-4" style="color: #58508D;">Conceptual Fragmentation Score</h4>
+                <div class="w-full mx-auto h-80 relative">
+                    <canvas id="barriersChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="challenges" class="mb-16">
+            <h3 class="text-3xl font-bold text-center mb-10" style="color: #003F5C;">Primary Challenges at a Glance</h3>
+            <p class="text-xl max-w-3xl mx-auto text-gray-600 text-center mb-8">
+                These barriers translate into four major challenges that must be addressed to move forward.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-lg shadow-md p-6 text-center" style="border-top: 4px solid #FF6361;">
+                    <span class="text-5xl font-bold" style="color: #FF6361;">1</span>
+                    <h4 class="text-xl font-bold my-2">Legal & Policy Gaps</h4>
+                    <p class="text-gray-600">Absence of a dedicated, overarching national framework for ICZM and MSP.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center" style="border-top: 4px solid #FFA600;">
+                    <span class="text-5xl font-bold" style="color: #FFA600;">2</span>
+                    <h4 class="text-xl font-bold my-2">Lack of Cohesion</h4>
+                    <p class="text-gray-600">Poor interagency communication and conflicting sectoral priorities.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center" style="border-top: 4px solid #BC5090;">
+                    <span class="text-5xl font-bold" style="color: #BC5090;">3</span>
+                    <h4 class="text-xl font-bold my-2">Capacity Constraints</h4>
+                    <p class="text-gray-600">Insufficient funding, human resources, and technical equipment.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6 text-center" style="border-top: 4px solid #58508D;">
+                    <span class="text-5xl font-bold" style="color: #58508D;">4</span>
+                    <h4 class="text-xl font-bold my-2">Socio-Economic Pressures</h4>
+                    <p class="text-gray-600">High reliance on coastal resources complicates long-term planning.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="catalyst" class="mb-16">
+            <h3 class="text-3xl font-bold text-center mb-10" style="color: #003F5C;">ICZM and MSP as a Catalyst for Reform</h3>
+            <p class="text-xl max-w-3xl mx-auto text-gray-600 text-center mb-8">
+                Implementing ICZM and MSP is not just a goal—it is the *mechanism* to fix these systemic issues. It provides a structure that promotes coordination, data harmonization, and better decision-making.
+            </p>
+
+            <div class="space-y-6">
+                <div class="flex flex-col md:flex-row items-center bg-white rounded-lg shadow-md p-6">
+                    <div class="flex-1 text-center md:text-left">
+                        <h5 class="font-bold text-lg" style="color: #FF6361;">Problem: No Coordination</h5>
+                        <p>Agencies act in isolation, leading to conflicting actions and wasted resources.</p>
+                    </div>
+                    <div class="text-4xl font-bold my-4 md:my-0 md:mx-6" style="color: #003F5C;">→</div>
+                    <div class="flex-1 text-center md:text-left">
+                        <h5 class="font-bold text-lg" style="color: #003F5C;">Catalyst: Formal Mechanisms</h5>
+                        <p>ICZM/MSP mandates forums for joint decision-making.</p>
+                    </div>
+                    <div class="text-4xl font-bold my-4 md:my-0 md:mx-6" style="color: #003F5C;">→</div>
+                    <div class="flex-1 text-center md:text-left">
+                        <h5 class="font-bold text-lg" style="color: #58508D;">Outcome: Coordinated Action</h5>
+                        <p>A unified approach to managing marine and coastal resources.</p>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col md:flex-row items-center bg-white rounded-lg shadow-md p-6">
+                    <div class="flex-1 text-center md:text-left">
+                        <h5 class="font-bold text-lg" style="color: #FF6361;">Problem: Data Silos</h5>
+                        <p>Data is inconsistent, inaccessible, and fragmented across institutions.</p>
+                    </div>
+                    <div class="text-4xl font-bold my-4 md:my-0 md:mx-6" style="color: #003F5C;">→</div>
+                    <div class="flex-1 text-center md:text-left">
+                        <h5 class="font-bold text-lg" style="color: #003F5C;">Catalyst: Data Harmonization</h5>
+                        <p>ICZM/MSP requires a shared, standardized data infrastructure.</p>
+                    </div>
+                    <div class="text-4xl font-bold my-4 md:my-0 md:mx-6" style="color: #003F5C;">→</div>
+                    <div class="flex-1 text-center md:text-left">
+                        <h5 class="font-bold text-lg" style="color: #58508D;">Outcome: Evidence-Based Decisions</h5>
+                        <p>Planning based on comprehensive, reliable, and shared data.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="path" class="mb-16">
+            <h3 class="text-3xl font-bold text-center mb-10" style="color: #003F5C;">A Concrete Path Forward</h3>
+            <p class="text-xl max-w-3xl mx-auto text-gray-600 text-center mb-8">
+                To transition from our current starting point to a sustainable future, four key actions must be prioritized.
+            </p>
+
+            <div class="max-w-3xl mx-auto">
+                <div class="flex flex-col space-y-8">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-xl" style="background-color: #003F5C;">1</div>
+                        <div class="ml-4 p-6 bg-white rounded-lg shadow-md flex-1">
+                            <h4 class="text-xl font-bold" style="color: #003F5C;">Establish a Clear Mandate</h4>
+                            <p class="text-gray-600">Pass enabling legislation that formally adopts ICZM and MSP as national policy.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-xl" style="background-color: #58508D;">2</div>
+                        <div class="ml-4 p-6 bg-white rounded-lg shadow-md flex-1">
+                            <h4 class="text-xl font-bold" style="color: #58508D;">Create a Lead Coordinating Body</h4>
+                            <p class="text-gray-600">Form a dedicated, empowered cross-sectoral institution to drive the process and ensure compliance.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-xl" style="background-color: #BC5090;">3</div>
+                        <div class="ml-4 p-6 bg-white rounded-lg shadow-md flex-1">
+                            <h4 class="text-xl font-bold" style="color: #BC5090;">Invest in Data Infrastructure</h4>
+                            <p class="text-gray-600">Develop a publicly accessible, harmonized spatial data system to support all stakeholders.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-xl" style="background-color: #FF6361;">4</div>
+                        <div class="ml-4 p-6 bg-white rounded-lg shadow-md flex-1">
+                            <h4 class="text-xl font-bold" style="color: #FF6361;">Initiate Pilot Projects</h4>
+                            <p class="text-gray-600">Launch small-scale, successful ICZM/MSP plans in key areas to build capacity, confidence, and momentum.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white mt-16 border-t">
+        <div class="container mx-auto px-6 py-8 text-center text-gray-600">
+            <p>This infographic synthesizes the "Nigeria's Data and Institutional Landscape for ICZM and MSP" presentation.</p>
+            <p class="text-sm mt-2">Data visualization and analysis for a sustainable maritime future.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            const wrapLabel = (label, maxWidth = 16) => {
+                if (label.length <= maxWidth) {
+                    return label;
+                }
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                words.forEach(word => {
+                    if ((currentLine + ' ' + word).trim().length > maxWidth && currentLine.length > 0) {
+                        lines.push(currentLine);
+                        currentLine = word;
+                    } else {
+                        currentLine = (currentLine + ' ' + word).trim();
+                    }
+                });
+                if (currentLine.length > 0) {
+                    lines.push(currentLine);
+                }
+                return lines;
+            };
+
+            const customTooltipConfig = {
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                  return label.join(' ');
+                                } else {
+                                  return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+
+            const sectorsCtx = document.getElementById('sectorsChart')?.getContext('2d');
+            if (sectorsCtx) {
+                new Chart(sectorsCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: [
+                            'Oil & Gas', 
+                            'Fisheries', 
+                            wrapLabel('Maritime Transport'), 
+                            wrapLabel('Environmental Protection'), 
+                            'Tourism', 
+                            'Urban Planning'
+                        ],
+                        datasets: [{
+                            label: 'Sector Influence',
+                            data: [30, 20, 18, 15, 10, 7],
+                            backgroundColor: [
+                                '#003F5C',
+                                '#58508D',
+                                '#BC5090',
+                                '#FF6361',
+                                '#FFA600',
+                                '#8A6BB5'
+                            ],
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        ...customTooltipConfig,
+                        plugins: {
+                            ...customTooltipConfig.plugins,
+                            legend: {
+                                position: 'bottom',
+                            }
+                        }
+                    }
+                });
+            }
+
+            const barriersCtx = document.getElementById('barriersChart')?.getContext('2d');
+            if (barriersCtx) {
+                new Chart(barriersCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: [
+                            wrapLabel('Governance Structure'), 
+                            wrapLabel('Data Availability'), 
+                            wrapLabel('Interagency Coordination')
+                        ],
+                        datasets: [{
+                            label: 'Fragmentation Score (%)',
+                            data: [80, 90, 95],
+                            backgroundColor: [
+                                '#BC5090',
+                                '#FF6361',
+                                '#003F5C'
+                            ],
+                            borderColor: [
+                                '#BC5090',
+                                '#FF6361',
+                                '#003F5C'
+                            ],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        ...customTooltipConfig,
+                        scales: {
+                            x: {
+                                beginAtZero: true,
+                                max: 100
+                            }
+                        },
+                        plugins: {
+                            ...customTooltipConfig.plugins,
+                            legend: {
+                                display: false
